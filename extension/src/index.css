@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 0;
+    width: 350px;
+    height: 450px;
+  }
+}
