@@ -1,101 +1,187 @@
-<div align="center">
-  <h1>🛡️ KAVASA</h1>
-  <h3>Digital CCTV for Cybercrime Evidence</h3>
-  <br />
-</div>
+# KAVASA - Real-Time Cyber Threat Detection and Complaint Tracking
 
-## 🧠 1. The Core Problem
-By the time law enforcement begins investigating a cybercrime, the evidence is already gone. 
+KAVASA is an intelligent cyber safety platform that detects threats in real time, captures forensic evidence at the first moment of attack, and converts evidence into trackable cybercrime complaints.
 
-In the real world, when a user is compromised: 
-1. They visit a phishing link or download cracked software.
-2. The attacker triggers the payload.
-3. The user reports the crime days later.
-4. **The attacker has already erased all local logs and traces.**
+Final pitch line:
+"KAVASA transforms cybercrime handling by capturing evidence at the moment of attack and ensuring every complaint is securely tracked until resolution."
 
-There is currently no direct, highly-secure pipeline between a compromised device and cybercrime nodal agencies. **Until KAVASA.**
+## 1. Problem Statement
 
----
+Cybercrime victims often lose critical digital evidence because attacks happen instantly while reporting systems are slow and manual.
 
-## 💡 2. The Innovation (What KAVASA is)
-To solve this, we built a **Distributed Endpoint Detection & Response (EDR) System** completely tailored for zero-latency evidence collection. Think of KAVASA as a **"Digital CCTV"** for cybercrime.
+Key issues:
+- Evidence is lost before reporting.
+- Users do not know what to capture.
+- No real-time detection pipeline.
+- Complaints lack structured tracking.
+- Investigation is delayed and inefficient.
 
-Instead of waiting for a manual report, KAVASA operates actively in the background, hunting for early-stage indicators of compromise (IOCs). When an anomaly is detected, it freezes the telemetry, generates a **Mathematical Cryptographic Hash (SHA-256)**, and instantly beams the immutable evidence straight to a remote database. 
+## 2. Target Audience
 
-If an attacker tries to delete the logs on the local machine ten seconds later, it does not matter. The CCTV has already recorded them.
+Primary users:
+- General internet users
+- Students and professionals
+- Small business owners
 
----
+Secondary users:
+- Cybercrime departments
+- Law enforcement agencies
+- Organizations handling sensitive data
 
-## 🏗️ 3. High-Level System Architecture
+## 3. Solution Overview
 
-KAVASA operates across **Three Distinct Layers**:
+KAVASA combines three working layers:
+- Browser monitoring via Chrome extension for suspicious links, phishing patterns, and risky downloads.
+- OS-level monitoring via Python agent for suspicious process behavior.
+- Backend evidence engine for tamper-resistant evidence storage, report generation, and case tracking.
 
-### 🌐 Layer 1: The Browser Extension (The Scout)
-A React/Vite-powered browser extension that acts as our first line of defense. 
-- **Advanced Heuristics:** Intercepts URLs containing direct IP addresses, unauthorized Top-Level Domains, or suspicious keywords (`login`, `verify`).
-- **DOM Injection:** Deploys a `content.js` payload to immediately capture browser configuration, UserAgent, OS details, and simulate/track phishing click outcomes.
-- **Download Trapping:** Actively monitors the `chrome.downloads` API. If a user downloads an executable, the extension intercepts it and fires an alert.
+This enables real-time detection plus complaint lifecycle visibility in one pipeline.
 
-### 💻 Layer 2: The Lightweight OS Agent (The Sentinel)
-Because true cyber forensics requires OS-level evidence, KAVASA deploys a highly-optimized Python desktop service.
-- **Silent Pulse:** Scans the machine's RAM and running processes every 5 seconds.
-- **Threat Matching:** Actively compares the system state against known hacker signatures (e.g., `keylogger`, `crack`, `mimikatz`).
-- **Zero-Trust Transfer:** Safely transmits Endpoint Telemetry without alerting the user or the attacker until absolutely necessary.
+## 4. Key Features
 
-### 🗄️ Layer 3: Immutable Evidence Engine (The Vault)
-A Node.js/Express backend completely decoupled from the endpoint, storing data on a remote **MongoDB Atlas** cluster.
-- **SHA-256 Hashing:** Every single telemetry payload is instantly hashed upon arrival, creating a mathematically verifiable proof of evidence tampering.
-- **Investigator Dashboard:** A beautifully designed glassmorphic web portal (`/dashboard`) equipped with a **3-Tiered Alert System**: Audio sirens, visual screen flashes, and native desktop notifications whenever an active attack event streams in.
-- **1-Click Cybercrime Report:** Bundles all scattered evidence logs into one massive, hashed Case File.
+1. Real-Time Threat Detection
+- Detects suspicious visits and phishing-like navigation patterns.
+- Detects risky file download attempts.
+- Detects suspicious processes on the host system.
 
----
+### KAVASA Extension
+![KAVASA Extension](demo/KAVASA%20Extension.png)
 
-## ⚙️ 4. Technical Implementation & Stack
-
-- **Frontend / Extension:** React.js, Vite, Tailwind CSS v4, Manifest V3
-- **OS Agent:** Python 3, `psutil`, `requests`, `hashlib` 
-- **Backend APIs:** Node.js, Express.js
-- **Database:** MongoDB Atlas & Mongoose
-- **Security:** Native Cryptographic Hashing (`crypto` module)
-
----
-
-## 🚀 5. How to Run the Demo Locally
-
-To see KAVASA in action, you need to spin up all 3 layers.
-
-### Step 1: Start the Evidence Engine
-1. Navigate to the `backend` folder.
-2. Edit `.env` to include your `MONGO_URI`.
-3. Run `npm install` then `node server.js`.
-4. Open `http://localhost:5000/dashboard` in your browser.
-
-### Step 2: Load the Browser Extension
-1. Go to `chrome://extensions/`
-2. Enable **Developer Mode**.
-3. Click "Load Unpacked" and select the `extension/dist` folder.
-4. Try clicking a bad link or initiating a file download to see the dashboard siren sound!
-
-### Step 3: Launch the OS Sentinel
-1. Open a new terminal and navigate to the `os_agent` folder.
-2. Run `pip install -r requirements.txt`.
-3. Run `python agent.py`.
-4. *Demo Trick:* Rename `notepad.exe` to `crack.exe` on your desktop and launch it. Watch the OS Agent instantly catch the threat and beam it to the secure dashboard!
+2. Automated Evidence Capture
+- Captures browser telemetry and visit metadata.
+- Captures system metadata and process indicators.
+- Generates SHA-256 hashes for each captured payload.
 
 
-🥇 Option 1: AWS (Most Professional Choice)
+### Smart Log Dashboard
+![Smart Log Dashboard](demo/Smart%20Log%20Dashboard.png)
 
-👉 Use combination:
+3. OS and Browser Monitoring
+- Browser extension service worker + content script monitoring.
+- Python agent process scan loop every 5 seconds.
 
-S3 (storage) → evidence blobs
-KMS (Key Management Service) → encryption keys
-IAM → access control
-🔐 Why AWS is strong:
-Encryption at rest (AES-256)
-Encryption in transit (TLS)
-Hardware Security Modules (HSM)
-Fine-grained permissions
+4. Secure Evidence Storage
+- Evidence ingestion API with per-event hashing.
+- MongoDB-backed evidence and report records.
 
-Self-Hosted (Advanced but 🔥)
-VPS (DigitalOcean / EC2)
-MongoDB + encrypted storage
+### AI Report Analyzer
+![AI Report Analyzer](demo/AI%20report%20analyser.png)
+
+5. Complaint Tracking System
+- Report API bundles recent evidence into a case record.
+- Report hash generated for integrity validation.
+
+### Cyber Case Management System
+![Cyber Case Management System](demo/Cyber%20Case%20Management%20System.png)
+
+6. Smart Notifications
+- Native extension notifications for suspicious links and downloads.
+- Live investigator dashboard view at /dashboard.
+
+## 5. How It Works
+
+Flow:
+1. Threat is detected by browser extension or OS agent.
+2. Evidence is captured automatically as structured payloads.
+3. Backend hashes and stores evidence.
+4. User submits complaint/report.
+5. Case is created with linked evidence logs.
+6. Investigator reviews status and activity.
+7. User tracks progress using case/report outputs.
+
+## 6. Competitive Edge
+
+Existing systems are mostly manual, delayed, and evidence-weak.
+
+KAVASA advantages:
+- First-moment evidence capture
+- Automatic linkage of evidence to complaint reports
+- Unified threat detection plus tracking system
+- Faster investigation pipeline
+- Forensic-ready hashed evidence
+
+## 7. Tech Stack
+
+Frontend:
+- React.js (extension UI and frontend apps)
+- Vite
+- Tailwind CSS
+
+Backend:
+- Node.js
+- Express.js
+- Mongoose
+
+AI/Detection Layer:
+- Python
+- psutil
+- monitoring scripts
+
+Database:
+- MongoDB Atlas / MongoDB-compatible setup
+
+Security:
+- SHA-256 hashing for evidence integrity
+- Environment-based backend configuration
+
+## 8. Future Scope
+
+- AI-powered threat intelligence for predictive detection
+- Government portal integration for direct filing workflows
+- Mobile app for real-time alerts and case updates
+- Behavioral anomaly analytics
+- Shared anonymized global threat intelligence
+- Blockchain-backed immutable evidence anchoring
+
+## 9. Project Structure
+
+- backend: Evidence ingestion APIs, report creation, and dashboard hosting
+- extension: Browser extension for real-time browser-side detection
+- os_agent: Lightweight host monitoring agent
+- demo: Screenshots and presentation visuals
+
+## 10. Run Locally
+
+### A. Start Backend
+
+1. Move to backend folder.
+2. Install dependencies.
+3. Create .env with MONGO_URI.
+4. Run server.
+
+```bash
+cd backend
+npm install
+node server.js
+```
+
+Backend runs at http://localhost:5000
+Dashboard: http://localhost:5000/dashboard
+
+### B. Build and Load Extension
+
+```bash
+cd extension
+npm install
+npm run build
+```
+
+Then in Chrome:
+1. Open chrome://extensions
+2. Enable Developer mode
+3. Click Load unpacked
+4. Select extension/dist
+
+### C. Run OS Agent
+
+```bash
+cd os_agent
+pip install -r requirements.txt
+python agent.py
+```
+
+## 11. Core APIs
+
+- POST /capture: stores evidence events with SHA-256 hash.
+- GET /api/evidence: returns latest evidence logs.
+- POST /report: creates complaint/report by aggregating recent evidence.
